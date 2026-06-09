@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bike Car Classifier</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header>
+        <h1>Bike Car Classifier</h1>
+        <p>Classify bikes and cars instantly — either live from your webcam or from a photo.</p>
+    </header>
+
+    <div class="main-layout">
+        <div class="left-panel">
+            <div id="selection-card" class="card selection-card">
+                <h2>How do you want to classify?</h2>
+                <div class="button-row">
+                    <button type="button" onclick="chooseMode('webcam')">Use webcam</button>
+                    <button type="button" onclick="chooseMode('image')">Upload image</button>
+                </div>
+                <div class="small-text">Select webcam for live classification, or upload a photo for a one-time result.</div>
+            </div>
+
+            <div id="app-card" class="card hidden">
+                <div class="back-row">
+                    <button type="button" class="back-button" onclick="goBackToSelection()">← Back</button>
+                </div>
+                <div id="webcam-ui">
+                    <div class="button-row">
+                        <button id="startButton" type="button" onclick="init()">Start webcam</button>
+                        <button id="stopButton" type="button" onclick="stopWebcam()" disabled>Stop webcam</button>
+                    </div>
+                </div>
+
+                <div id="image-ui" class="hidden">
+                    <div id="dropZone" class="drop-zone">
+                        <div class="drop-zone-content">
+                            <div class="drop-zone-icon">📸</div>
+                            <div class="drop-zone-text">Drag your image here</div>
+                            <div class="drop-zone-subtext">or click to browse</div>
+                        </div>
+                        <input id="imageUpload" type="file" accept="image/*" onchange="handleImageUpload(event)" class="hidden-input" />
+                    </div>
+                    <div id="upload-preview" class="upload-preview"></div>
+                    <div class="button-row">
+                        <button id="classifyButton" type="button" onclick="classifyImage()" disabled>Classify image</button>
+                        <button id="clearUploadButton" type="button" onclick="clearUpload()" disabled>Clear upload</button>
+                    </div>
+                </div>
+
+                <div id="webcam-container"></div>
+                <div id="label-container"></div>
+                <div id="status">Choose a classification mode to begin.</div>
+            </div>
+        </div>
+
+        <div class="right-panel">
+            <div id="history-card" class="card history-card">
+                <div class="history-header">
+                    <h3>Classification History</h3>
+                    <button type="button" class="clear-history-btn" onclick="clearHistory()" title="Clear all history">🗑️</button>
+                </div>
+                <div id="history-list" class="history-list"></div>
+                <div id="history-empty" class="history-empty">No classifications yet. Start by selecting a mode above.</div>
+            </div>
+
+            <div id="analytics-card" class="card analytics-card">
+                <h3>Analytics Overview</h3>
+                <div class="analytics-grid">
+                    <div class="metric-box">
+                        <div class="metric-label">Total Processed</div>
+                        <div class="metric-value" id="totalProcessed">0</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-label">Avg Confidence</div>
+                        <div class="metric-value" id="avgConfidence">0%</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-label">Top Class</div>
+                        <div class="metric-value" id="topClass">—</div>
+                    </div>
+                </div>
+                <div class="distribution-section">
+                    <div class="distribution-label">Class Distribution</div>
+                    <div id="distribution-bars" class="distribution-bars"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">© 2026 Bike Car Classifier</div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
